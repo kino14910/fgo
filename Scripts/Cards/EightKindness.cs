@@ -18,7 +18,7 @@ public class EightKindness() : FgoCardModel(2, CardType.Power,
         HoverTipFactory.FromPower<RegenPower>(),
         HoverTipFactory.FromPower<ThornsPower>(),
         HoverTipFactory.FromPower<VigorPower>(),
-        HoverTipFactory.FromPower<IntangiblePower>(),
+        HoverTipFactory.FromPower<BufferPower>(),
         HoverTipFactory.FromPower<NpRatePower>()
     ];
 
@@ -38,7 +38,7 @@ public class EightKindness() : FgoCardModel(2, CardType.Power,
         await PowerCmd.Apply<RegenPower>(choiceContext, self, amount, self, this);
         await PowerCmd.Apply<ThornsPower>(choiceContext, self, amount, self, this);
         await PowerCmd.Apply<VigorPower>(choiceContext, self, amount, self, this);
-        await PowerCmd.Apply<IntangiblePower>(choiceContext, self, amount, self, this);
+        await PowerCmd.Apply<BufferPower>(choiceContext, self, amount, self, this);
         await PowerCmd.Apply<NpRatePower>(choiceContext, self, amount, self, this);
     }
 }

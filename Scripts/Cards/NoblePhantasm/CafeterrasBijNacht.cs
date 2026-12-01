@@ -17,7 +17,7 @@ namespace Fgo.Scripts.Cards.NoblePhantasm;
 ///     概率走 <c>Owner.RunState.Rng.Niche</c>，与 <see cref="SkeweredPlasmaBlade" /> 同一条通道。
 ///     OnPlay 处于被复制的游戏动作内，各端按同一随机序列推进，因此不需要额外的跨端同步。
 ///     <para />
-///     〔都市〕的效果尚未确定（见 <c>FgoFieldEffects</c> 的 TODO），目前只施加场地、不做结算。
+///     〔都市〕是纯占位场地：没有任何回合结算，只计入场地数量（张角）与特定场地的判定（桥之巨人）。
 /// </remarks>
 public class CafeterrasBijNacht() : NobleCardModel(2, CardType.Attack, TargetType.AllEnemies)
 {
@@ -28,7 +28,8 @@ public class CafeterrasBijNacht() : NobleCardModel(2, CardType.Attack, TargetTyp
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
         FgoFieldId.City.ToHoverTip(),
-        HoverTipFactory.Static(StaticHoverTip.Stun)
+        HoverTipFactory.Static(StaticHoverTip.Stun),
+        FgoHoverTipFactory.FromForeigner()
     ];
 
     protected override HashSet<CardTag> CanonicalTags => [FgoTags.Foreigner];
