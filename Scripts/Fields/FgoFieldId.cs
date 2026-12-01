@@ -15,6 +15,7 @@ public enum FgoFieldId
 
     Forest,
 
+    /// <summary>纯占位场地：没有任何回合结算，只用于满足场地数量与特定场地的判定。</summary>
     City,
 
     /// <summary>唯一只对己方生效的场地。</summary>

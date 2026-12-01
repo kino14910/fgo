@@ -16,8 +16,6 @@ public static class FgoFieldEffects
 {
     public const decimal WatersideBlock = 3m;
 
-    public const decimal BurningDamage = 3m;
-
     public const decimal DarknessBlindStacks = 1m;
 
     public const decimal ForestRegenAmount = 3m;
@@ -26,11 +24,6 @@ public static class FgoFieldEffects
     public const decimal ForestRegenHpRatio = 0.5m;
 
     public const decimal SunlightTurnStartVigor = 4m;
-
-    public const decimal CityEnergy = 1m;
-
-    /// <summary>只给没有「人工制品」的敌人。</summary>
-    public const decimal CityArtifactStacks = 1m;
 
     public static async Task OnPlayerSideTurnStart(ICombatState combat)
     {
@@ -64,30 +57,19 @@ public static class FgoFieldEffects
                 }
         }
 
-        // City 最后结算：人工制品会抵消之后施加的减益，不能抢在黑暗等场地之前。
-        if (FgoField.Has(combat, FgoFieldId.City))
-        {
-            foreach (var player in combat.Players)
-                await PlayerCmd.GainEnergy(CityEnergy, player);
-
-            var unprotected = combat.Enemies
-                .Where(static e => e.IsAlive && e.GetPower<ArtifactPower>() is not { Amount: > 0 })
-                .ToList();
-            await ApplyFieldPower<ArtifactPower>(choiceContext, unprotected, CityArtifactStacks);
-        }
-
+        // 都市是纯占位场地：没有任何回合效果，只计入场地数量（张角）与场地判定（桥之巨人）。
         await FgoField.TickDown(combat);
     }
 
     public static async Task OnPlayerSideTurnEnd(PlayerChoiceContext choiceContext, ICombatState combat)
     {
-        if (FgoField.Has(combat, FgoFieldId.Burning))
-        {
-            var targets = LivingUnits(combat);
-            if (targets.Count > 0)
-                await CreatureCmd.Damage(choiceContext, targets, BurningDamage, ValueProp.Unpowered,
-                    null, null, null);
-        }
+        var burningStacks = FgoField.StacksOf(combat, FgoFieldId.Burning);
+        if (burningStacks <= 0) return;
+
+        var targets = LivingUnits(combat);
+        if (targets.Count > 0)
+            await CreatureCmd.Damage(choiceContext, targets, burningStacks, ValueProp.Unpowered,
+                null, null, null);
     }
 
     public static async Task OnCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
