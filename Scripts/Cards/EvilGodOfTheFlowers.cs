@@ -34,6 +34,7 @@ public class EvilGodOfTheFlowers() : FgoCardModel(1, CardType.Skill,
         var foreignerCards = allUnlocked
             .Where(c => c.HasModCardTag(FgoTags.Foreigner))
             .Where(c => c.GetType() != GetType())
+            .Where(c => c.GetType() != typeof(MoonRabbitNap))
             .Where(c => c.Pool is not NobleCardPool)
             .ToList();
 

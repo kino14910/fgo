@@ -1,4 +1,5 @@
 using Fgo.Scripts.Powers;
+using Fgo.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,7 +14,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Fgo.Scripts.Cards;
 
 [RegisterCard(typeof(TokenCardPool))]
-public class MoonRabbitNap() : FgoCardModel(2, CardType.Skill,
+public class MoonRabbitNap() : FgoRightClickTransformCardModel(2, CardType.Skill,
     CardRarity.Uncommon, TargetType.Self, false)
 {
     private const int UpgradeNpDamageBonus = 10;
@@ -25,8 +26,11 @@ public class MoonRabbitNap() : FgoCardModel(2, CardType.Skill,
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
         HoverTipFactory.FromPower<NpDamagePower>(),
-        HoverTipFactory.FromPower<BufferPower>()
+        HoverTipFactory.FromPower<BufferPower>(),
+        FgoHoverTipFactory.FromForeigner()
     ];
+
+    protected override HashSet<CardTag> CanonicalTags => [FgoTags.Foreigner];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

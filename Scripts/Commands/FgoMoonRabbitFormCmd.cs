@@ -47,22 +47,11 @@ public static class FgoMoonRabbitFormCmd
         var targetNap = (context.Message & 1) != 0;
         if (card is MoonRabbitNap == targetNap) return;
 
-        if (card.IsUpgraded)
-        {
-            CardModel replacement = targetNap
-                ? card.CardScope!.CreateCard<MoonRabbitNap>(card.Owner)
-                : card.CardScope!.CreateCard<MoonRabbit>(card.Owner);
-            CardCmd.Upgrade(replacement, CardPreviewStyle.None);
-            await CardCmd.Transform(card, replacement, CardPreviewStyle.None);
-        }
-        else if (targetNap)
-        {
+        // 升级/附魔/侵蚀/费用修正等在 AfterThisWasTransformedFrom 中统一搬运。
+        if (targetNap)
             await CardCmd.TransformTo<MoonRabbitNap>(card, CardPreviewStyle.None);
-        }
         else
-        {
             await CardCmd.TransformTo<MoonRabbit>(card, CardPreviewStyle.None);
-        }
     }
 }
 
