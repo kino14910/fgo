@@ -59,7 +59,7 @@ public static class FgoNoblePhantasmCmd
             $"[Fgo] np_button candidates for netId={player.NetId}: [{string.Join(", ", cards.Select(c => c.Id.Entry))}]");
 
         var payload = JsonSerializer.Serialize(cards.Select(c => c.Id.ToString()).ToList());
-        return RitsuLibManagedNetActions.Request<string>(RunManager.Instance, SyncDescriptor, payload);
+        return RitsuLibManagedNetActions.Request(RunManager.Instance, SyncDescriptor, payload);
     }
 
     /// <summary>
@@ -187,6 +187,8 @@ public static class FgoNoblePhantasmCmd
 
         var preview = (NobleCardModel)canonical.ToMutable();
         preview.GiveToAnotherPlayer(player);
+        if (preview is Calibur caliburPreview)
+            Calibur.ApplyArchaicToothBonus(caliburPreview);
         FgoCardActions.ApplyUpgradeLevels(preview, upgradeLevels);
         return preview;
     }

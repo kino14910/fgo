@@ -1,5 +1,6 @@
 using System.Reflection;
 using Fgo.Scripts.Cards;
+using Fgo.Scripts.Cards.NoblePhantasm;
 using Fgo.Scripts.Character;
 using Fgo.Scripts.Commands;
 using Fgo.Scripts.Patches;
@@ -116,6 +117,14 @@ public class Entry
             DisableMod,
             "Charisma cost patcher failed; Charisma cannot be played with insufficient energy.");
 
+        var ancientEventPatcher = RitsuLibFramework.CreatePatcher(ModId, "ancient_event_options");
+        ancientEventPatcher.RegisterPatch<FgoOrobasArchaicToothHoverTipPatch>();
+        ancientEventPatcher.RegisterPatch<FgoArchaicToothCaliburPatch>();
+        RitsuLibFramework.ApplyRequiredPatcher(
+            ancientEventPatcher,
+            DisableMod,
+            "Ancient event option patcher failed; Archaic Tooth hover tip / Calibur bonus will not work.");
+
         // 虚数空间进出时原版手牌被搬空隐藏，拖动期间 list.Insert 索引会越界抛异常；护栏跳过该次输入即可。
         var handInputPatcher = RitsuLibFramework.CreatePatcher(ModId, "player_hand_input");
         handInputPatcher.RegisterPatch<FgoPlayerHandInputPatch>();
@@ -169,6 +178,8 @@ public class Entry
         FgoConfigSync.SyncAtRunStart(RunManager.Instance);
         LoadCommandSpellForFgoPlayers(evt.RunState);
         InitializeNobleDecks(evt.RunState);
+        foreach (var player in evt.RunState.Players.Where(p => p.Character is FgoCharacter))
+            Calibur.RefreshPlayerCards(player);
 
         FgoNobleDeckSync.OnRunStarted();
 
