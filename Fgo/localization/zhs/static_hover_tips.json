@@ -28,13 +28,13 @@
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.title": "水边",
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.description": "[gold]场地[/gold]: 我方回合开始时，[blue]所有单位[/blue]获得[blue]3[/blue]点[gold]格挡[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.title": "燃烧",
-  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]场地[/gold]: 我方回合结束时，[blue]所有单位[/blue]受到[blue]3[/blue]点伤害。\n每回合开始时减少[blue]1[/blue]层。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]场地[/gold]: 我方回合结束时，[blue]所有单位[/blue]受到等同于[gold]燃烧[/gold]当前层数的伤害。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.title": "黑暗",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.description": "[gold]场地[/gold]: 我方回合开始时，[blue]所有单位[/blue]获得[blue]1[/blue]层[gold]盲目[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.title": "森林",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.description": "[gold]场地[/gold]: 我方回合开始时，生命值低于[blue]50%[/blue]的单位获得[blue]3[/blue]层[gold]再生[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_CITY.title": "都市",
-  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]场地[/gold]: 我方回合开始时，每名玩家获得[blue]1[/blue]点能量；没有[gold]人工制品[/gold]的敌人获得[blue]1[/blue]层[gold]人工制品[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]场地[/gold]: 本身没有任何效果，只作为[gold]场地[/gold]存在。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.title": "阳光照射",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.description": "[gold]场地[/gold]: 你的回合开始时，[blue]己方单位[/blue]的[gold]活力[/gold]翻倍，并获得[blue]4[/blue]层[gold]活力[/gold]。\n每回合第一次打出攻击牌时，出牌者获得等同于剩余层数的[gold]活力[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_VOID_SPACE.title": "虚数空间",
@@ -43,5 +43,7 @@
   "FGO_CARDPILE_VOIDHAND.description": "在[gold]虚数空间[/gold]中，你的手牌被替换为这组牌。",
   "FGO_CARDPILE_VOIDHAND.empty": "虚数空间为空",
   "FGO_STATIC_HOVER_TIPS_FATIGUE.title": "疲劳",
-  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "[gold]领袖气质[/gold]卡牌上的一个数值。每缺少1点能量，获得1层[gold]疲劳[/gold]。\n除了决定是否施加[gold]灾厄[/gold]外，它没有任何作用。"
+  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "[gold]领袖气质[/gold]卡牌上的一个数值。每缺少1点能量，获得1层[gold]疲劳[/gold]。\n除了决定是否施加[gold]灾厄[/gold]外，它没有任何作用。",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.title": "获得时强化",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.description": "获得时强化[gold]{Card}[/gold]的伤害与回复数值。"
 }

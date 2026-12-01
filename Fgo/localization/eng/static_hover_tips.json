@@ -28,13 +28,13 @@
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.title": "Waterside",
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.description": "[gold]Field[/gold]: At the start of your turn, [blue]ALL units[/blue] gain [blue]3[/blue] [gold]Block[/gold].\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.title": "Burning",
-  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]Field[/gold]: At the end of your turn, [blue]ALL units[/blue] take [blue]3[/blue] damage.\nLoses [blue]1[/blue] stack at the start of each turn.",
+  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]Field[/gold]: At the end of your turn, [blue]ALL units[/blue] take damage equal to the current [gold]Burning[/gold] stacks.\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.title": "Darkness",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.description": "[gold]Field[/gold]: At the start of your turn, [blue]ALL units[/blue] gain [blue]1[/blue] [gold]Blind[/gold].\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.title": "Forest",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.description": "[gold]Field[/gold]: At the start of your turn, units below [blue]50%[/blue] HP gain [blue]3[/blue] [gold]Regeneration[/gold].\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_FIELD_CITY.title": "City",
-  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]Field[/gold]: At the start of your turn, each player gains [blue]1[/blue] Energy; enemies without [gold]Artifact[/gold] gain [blue]1[/blue] [gold]Artifact[/gold].\nLoses [blue]1[/blue] stack at the start of each turn.",
+  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]Field[/gold]: Has no effect of its own and only exists as a [gold]Field[/gold].\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.title": "Sunlight",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.description": "[gold]Field[/gold]: At the start of your turn, your [blue]allies[/blue] double their [gold]Vigor[/gold] and gain [blue]4[/blue] [gold]Vigor[/gold].\nThe first Attack card played this turn grants its player [gold]Vigor[/gold] equal to the remaining stacks.\nLoses [blue]1[/blue] stack at the start of each turn.",
   "FGO_STATIC_HOVER_TIPS_VOID_SPACE.title": "Imaginary Space",
@@ -43,5 +43,7 @@
   "FGO_CARDPILE_VOIDHAND.description": "While in [gold]Imaginary Space[/gold], your hand is replaced by this pile.",
   "FGO_CARDPILE_VOIDHAND.empty": "Imaginary Space is empty",
   "FGO_STATIC_HOVER_TIPS_FATIGUE.title": "Fatigue",
-  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "A value on the [gold]Charisma[/gold] card. Gain 1 [gold]Fatigue[/gold] for each missing Energy.\nIt has no effect other than determining whether [gold]Doom[/gold] is applied."
+  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "A value on the [gold]Charisma[/gold] card. Gain 1 [gold]Fatigue[/gold] for each missing Energy.\nIt has no effect other than determining whether [gold]Doom[/gold] is applied.",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.title": "Enhanced on Obtain",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.description": "Obtaining this enhances [gold]{Card}[/gold]'s damage and healing."
 }

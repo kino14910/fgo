@@ -28,13 +28,13 @@
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.title": "水辺",
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]すべてのユニット[/blue]が[gold]ブロック[/gold]を[blue]3[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.title": "燃焼",
-  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]フィールド[/gold]：あなたのターンの終了時に、[blue]すべてのユニット[/blue]が[blue]3[/blue]のダメージを受ける。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]フィールド[/gold]：あなたのターンの終了時に、[blue]すべてのユニット[/blue]が[gold]燃焼[/gold]の現在のスタック数と同じダメージを受ける。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.title": "暗黒",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]すべてのユニット[/blue]が[gold]目潰し[/gold]を[blue]1[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.title": "森",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、HPが[blue]50%[/blue]未満のユニットが[gold]再生[/gold]を[blue]3[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_CITY.title": "都市",
-  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]各プレイヤー[/blue]が[blue]1[/blue]エネルギーを獲得し、[gold]アーティファクト[/gold]を持たない敵が[gold]アーティファクト[/gold]を[blue]1[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_CITY.description": "[gold]フィールド[/gold]：それ自体には何の効果もなく、[gold]フィールド[/gold]としてのみ存在する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.title": "日光",
   "FGO_STATIC_HOVER_TIPS_FIELD_SUNLIGHT.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]味方[/blue]の[gold]活力[/gold]を倍にし、[blue]4[/blue]の[gold]活力[/gold]を獲得する。\n毎ターン最初にアタックカードがプレイされた時、そのプレイヤーは残りスタック数に等しい[gold]活力[/gold]を獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_VOID_SPACE.title": "虚数空間",
@@ -43,5 +43,7 @@
   "FGO_CARDPILE_VOIDHAND.description": "[gold]虚数空間[/gold]にいる間、あなたの手札はこの山札に置き換えられる。",
   "FGO_CARDPILE_VOIDHAND.empty": "虚数空間は空",
   "FGO_STATIC_HOVER_TIPS_FATIGUE.title": "疲労",
-  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "[gold]カリスマ[/gold]カード上の数値。エナジーが1つ不足するたびに、[gold]疲労[/gold]を1つ獲得する。\n[gold]破滅[/gold]が適用されるかどうかを決める以外に効果はない。"
+  "FGO_STATIC_HOVER_TIPS_FATIGUE.description": "[gold]カリスマ[/gold]カード上の数値。エナジーが1つ不足するたびに、[gold]疲労[/gold]を1つ獲得する。\n[gold]破滅[/gold]が適用されるかどうかを決める以外に効果はない。",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.title": "取得時強化",
+  "FGO_STATIC_HOVER_TIPS_ARCHAIC_TOOTH_CALIBUR.description": "取得時、[gold]{Card}[/gold]のダメージと回復量が強化される。"
 }
