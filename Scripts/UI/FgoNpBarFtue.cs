@@ -30,6 +30,7 @@ public sealed partial class FgoNpBarFtue : NFtue
     private Control? _popup;
 
     private Rect2 _targetRect;
+    protected override string? SeenOnShowId => "fgo_np_ftue";
 
     private static string ScenePath => $"{Entry.ResPath}/scenes/fgo_np_bar_ftue.tscn";
 
