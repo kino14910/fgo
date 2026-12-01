@@ -23,7 +23,7 @@ public class TheOneWhoSawItAll() : FgoCardModel(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBoost"].UpgradeValueBy(2);
+        AddKeyword(CardKeyword.Innate);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

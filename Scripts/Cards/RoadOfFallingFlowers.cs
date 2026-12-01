@@ -24,13 +24,14 @@ public class RoadOfFallingFlowers() : FgoCardModel(0, CardType.Skill,
     [
         ModCardVars.Int("Star", 10),
         ModCardVars.Int("Np", 10),
-        ModCardVars.Int("HealPercent", 50)
+        ModCardVars.Int("HealPercent", 30)
     ];
 
     protected override void OnUpgrade()
     {
         DynamicVars["Star"].UpgradeValueBy(5);
         DynamicVars["Np"].UpgradeValueBy(10);
+        DynamicVars["HealPercent"].UpgradeValueBy(20);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -38,9 +39,7 @@ public class RoadOfFallingFlowers() : FgoCardModel(0, CardType.Skill,
         await FgoResCmd.ModifyStars(DynamicVars["Star"].BaseValue, Owner);
         await FgoResCmd.ModifyNp(DynamicVars["Np"].BaseValue, Owner);
 
-        var power = await PowerCmd.Apply<RoadOfFallingFlowersPower>(
-            choiceContext, Owner.Creature, 1, Owner.Creature, this);
-        if (power != null)
-            power.HealPercent = DynamicVars["HealPercent"].BaseValue;
+        await PowerCmd.Apply<RoadOfFallingFlowersPower>(
+            choiceContext, Owner.Creature, DynamicVars["HealPercent"].BaseValue, Owner.Creature, this);
     }
 }

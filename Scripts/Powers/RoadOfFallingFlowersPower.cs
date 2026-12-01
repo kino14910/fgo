@@ -1,50 +1,15 @@
-using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using STS2RitsuLib.Cards.DynamicVars;
+using STS2RitsuLib.Combat.Healing;
 
 namespace Fgo.Scripts.Powers;
 
-public class RoadOfFallingFlowersPower : FgoPowerModel
+public class RoadOfFallingFlowersPower : FgoPowerModel, IHealHookListener
 {
-    private bool _isHealing;
-
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [ModCardVars.Int("HealPercent", 30)];
-
-    public decimal HealPercent
+    public decimal ModifyHealMultiplicative(HealContext context, decimal amount)
     {
-        get => DynamicVars["HealPercent"].BaseValue;
-        set
-        {
-            DynamicVars["HealPercent"].BaseValue = value;
-            InvokeDisplayAmountChanged();
-        }
-    }
-
-    private decimal HealBonus => HealPercent / 100m;
-
-    public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
-    {
-        // 治疗本身会再次触发本钩子，_isHealing 是防无限递归的重入屏障。
-        if (_isHealing) return;
-        if (delta <= 0) return;
-        if (creature != Owner.Player?.Creature) return;
-
-        var extra = delta * HealBonus;
-        if (extra <= 0) return;
-
-        _isHealing = true;
-        try
-        {
-            await CreatureCmd.Heal(Owner.Player!.Creature, extra, false);
-        }
-        finally
-        {
-            _isHealing = false;
-        }
+        return context.Creature == Owner ? 1m + Amount / 100m : 1m;
     }
 }

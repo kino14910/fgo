@@ -20,7 +20,7 @@ public class PursuerOfLove() : FgoCardModel(0, CardType.Skill,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         ModCardVars.Power<StrengthPower>(1),
-        ModCardVars.Power<VulnerablePower>(2)
+        ModCardVars.Power<VulnerablePower>(3)
     ];
 
     protected override void OnUpgrade()
