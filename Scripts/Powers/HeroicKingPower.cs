@@ -37,7 +37,7 @@ public class HeroicKingPower : FgoPowerModel
         PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != Owner || result.TotalDamage <= 0) return;
+        if (target != Owner || result.UnblockedDamage <= 0) return;
 
         Flash();
         await PowerCmd.Apply<HeroicKingPower>(choiceContext, Owner, 1m, Owner, cardSource);

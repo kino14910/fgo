@@ -223,11 +223,11 @@ public sealed class FgoBattleHooks() : HookedSingletonModel(HookType.Combat)
     {
         if (target is { IsPlayer: true, Player.Character: FgoCharacter }
             && dealer is { IsMonster: true }
-            && result.TotalDamage > 0
+            && result.UnblockedDamage > 0
             && props.IsPoweredAttack())
         {
             var multiplier = target.HasPower<NpRatePower>() ? 2 : 1;
-            await FgoResCmd.ModifyNp(result.TotalDamage * multiplier, target.Player);
+            await FgoResCmd.ModifyNp(result.UnblockedDamage * multiplier, target.Player);
         }
     }
 
