@@ -157,7 +157,7 @@
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.title": "全て咲き誇る精彩の花園",
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.description": "{Heal:diff()}HPを回復する。\n[gold]クリティカル[/gold]を与えるたび、{WorldsEndFlowerGardenPower:diff()}%の[gold]NP[/gold]を得る。",
   "FGO_CARD_MAGIC_BULLET_CHARGING.title": "魔弾装填",
-  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "[gold]手札[/gold]からアタックのカードを順番にX枚プレイする。\nエナジーが[gold]手札[/gold]のアタックのカードの数を超える場合、最後のアタックのカードのダメージが余ったエナジー×{ExcessBonus:diff()}分、ダメージが増加する。",
+  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "[gold]魔弾[/gold]をX層獲得する（最大20層）。\n[gold]魔弾[/gold]：アタックのカードをプレイする時、チャージを1層消費し、そのカードのダメージを50%増加させる。\nチャージが0になると、すべての敵に魔弾の層数×{BulletDamage:diff()}のダメージを与え、[gold]魔弾[/gold]を解除する。",
   "FGO_CARD_SWIFTER_THAN_SOUND.title": "音越え",
   "FGO_CARD_SWIFTER_THAN_SOUND.description": "すべての敵に{Damage:diff()}ダメージを与える。次の2ターンの開始時に、8[gold]スター[/gold]を得る。[gold]無間[/gold]を[gold]山札[/gold]の一番上に置く。",
   "FGO_CARD_INFINITE_SUFFERING.title": "無間",

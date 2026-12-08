@@ -35,8 +35,8 @@
   "FGO_POWER_EXPLORATION_POINTS_POWER.description": "[gold]Imaginary Breakout[/gold] consumes all Exploration Points, permanently increasing the [gold]NP[/gold] gained by [gold]Great Void Sea Battle[/gold] by [blue]1[/blue]% per point.",
   "FGO_POWER_EXPLORATION_POINTS_POWER.smartDescription": "[blue]{Amount}[/blue] Exploration Points. [gold]Imaginary Breakout[/gold] consumes all of them, permanently increasing the [gold]NP[/gold] gained by [gold]Great Void Sea Battle[/gold] by [blue]1[/blue]% per point.",
   "FGO_POWER_DEATH_OF_DEATH_POWER.title": "Abyss of Death",
-  "FGO_POWER_DEATH_OF_DEATH_POWER.description": "When [gold]Guts[/gold] triggered, deal Double Damage next turn.",
-  "FGO_POWER_DEATH_OF_DEATH_POWER.smartDescription": "When [gold]Guts[/gold] triggered, deal Double Damage next turn.",
+  "FGO_POWER_DEATH_OF_DEATH_POWER.description": "When you are revived, deal double damage next turn.",
+  "FGO_POWER_DEATH_OF_DEATH_POWER.smartDescription": "{Amount:cond:>1?The next [blue]{Amount}[/blue] times you are revived|The next time you are revived}, deal double damage next turn.",
   "FGO_POWER_AT_THE_WELL_POWER.title": "Sacrifice For Yggdrasil",
   "FGO_POWER_AT_THE_WELL_POWER.description": "Next turn, gain [gold]Guts[/gold], the next time [gold]Guts[/gold] triggered draw [blue]3[/blue] cards and gain{energyPrefix:energyIcons(3)}. Die next turn.",
   "FGO_POWER_AT_THE_WELL_POWER.smartDescription": "Next turn, gain [blue]{Amount}[/blue] [gold]Guts[/gold], the next time [gold]Guts[/gold] triggered draw [blue]3[/blue] cards and gain{energyPrefix:energyIcons(3)}. Die next turn.",
@@ -184,5 +184,11 @@
   "FGO_POWER_SWORD_SHEATHING_POWER.smartDescription": "Until you play [gold]Battou Kamui[/gold], you cannot play other [gold]Attack[/gold] cards.",
   "FGO_POWER_CHARISMA_POWER.title": "Charisma",
   "FGO_POWER_CHARISMA_POWER.description": "You may play cards even without enough Energy. For each missing Energy, lose 1 HP and gain 1 [gold]Fatigue[/gold].",
-  "FGO_POWER_CHARISMA_POWER.smartDescription": "You may play cards even without enough Energy. For each missing Energy, lose 1 HP and gain 1 [gold]Fatigue[/gold]."
+  "FGO_POWER_CHARISMA_POWER.smartDescription": "You may play cards even without enough Energy. For each missing Energy, lose 1 HP and gain 1 [gold]Fatigue[/gold].",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.title": "Disastrous Curse",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.description": "[gold]Evil Curse[/gold] triggers additional times.",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.smartDescription": "[gold]Evil Curse[/gold] triggers [blue]{Amount}[/blue] additional time(s).",
+  "FGO_POWER_MAGIC_BULLETS_POWER.title": "Magic Bullet",
+  "FGO_POWER_MAGIC_BULLETS_POWER.description": "Consume Charge to empower your Attacks; when Charge runs out, all Magic Bullets detonate.",
+  "FGO_POWER_MAGIC_BULLETS_POWER.smartDescription": "When you play an Attack, consume [blue]1[/blue] Charge to make that card deal [blue]{DamageBonusPercent}%[/blue] more damage.\nWhen Charge runs out, deal [blue]{BurstDamage}[/blue] damage to ALL enemies, then remove this power.\nCharge [blue]{Countdown}[/blue] / Magic Bullet [blue]{Amount}[/blue]."
 }

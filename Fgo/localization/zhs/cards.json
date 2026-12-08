@@ -157,7 +157,7 @@
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.title": "万花盛放的辉彩花园",
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.description": "回复{Heal:diff()}点血量。\n每当你造成[gold]暴击[/gold]时，获得{WorldsEndFlowerGardenPower:diff()}%[gold]宝具值[/gold]。",
   "FGO_CARD_MAGIC_BULLET_CHARGING.title": "魔弹装填",
-  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "依次打出X张[gold]手牌[/gold]中的攻击牌。\n如果能量超过[gold]手牌[/gold]中攻击牌数量，最后一张攻击牌伤害增加{ExcessBonus:diff()}×多余能量。",
+  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "获得X层[gold]魔弹[/gold]（最多20层）。\n[gold]魔弹[/gold]：打出攻击牌时消耗1层充能倒计时，使该牌造成的伤害提高50%。\n充能倒计时归零时，对所有敌人造成魔弹层数×{BulletDamage:diff()}点伤害，然后移除[gold]魔弹[/gold]。",
   "FGO_CARD_SWIFTER_THAN_SOUND.title": "越音",
   "FGO_CARD_SWIFTER_THAN_SOUND.description": "对所有敌人造成{Damage:diff()}点伤害。\n在接下来的2个回合开始时，获得8颗[gold]暴击星[/gold]。\n将一张[gold]无间[/gold]放置到你的[gold]抽牌堆[/gold]顶部。",
   "FGO_CARD_INFINITE_SUFFERING.title": "无间",

@@ -157,7 +157,7 @@
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.title": "World's End Flower Garden",
   "FGO_CARD_WORLDS_END_FLOWER_GARDEN.description": "Heal {Heal:diff()} HP.\nWhenever you deal [gold]Critical[/gold], gain {WorldsEndFlowerGardenPower:diff()}% [gold]NP[/gold].",
   "FGO_CARD_MAGIC_BULLET_CHARGING.title": "Magic Bullet Charging",
-  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "Play X Attack cards from your [gold]hand[/gold] in order.\nIf Energy exceeds the number of Attack cards in your [gold]hand[/gold], the last Attack card's damage increases by {ExcessBonus:diff()} × excess Energy.",
+  "FGO_CARD_MAGIC_BULLET_CHARGING.description": "Gain X [gold]Magic Bullet[/gold] (max 20).\n[gold]Magic Bullet[/gold]: when you play an Attack, consume 1 Charge and that card deals 50% more damage.\nWhen Charge runs out, deal damage equal to your Magic Bullet × {BulletDamage:diff()} to ALL enemies, then remove [gold]Magic Bullet[/gold].",
   "FGO_CARD_SWIFTER_THAN_SOUND.title": "Swifter Than Sound",
   "FGO_CARD_SWIFTER_THAN_SOUND.description": "Deal {Damage:diff()} damage to ALL enemies. At the start of your next 2 turns, gain 8 [gold]Critical Stars[/gold]. Put [gold]Infinite Suffering[/gold] on top of your [gold]Draw Pile[/gold].",
   "FGO_CARD_INFINITE_SUFFERING.title": "Infinite Suffering",

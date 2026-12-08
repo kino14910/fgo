@@ -35,8 +35,8 @@
   "FGO_POWER_EXPLORATION_POINTS_POWER.description": "[gold]虚数脱出[/gold]は探索ポイントをすべて消費し、[gold]虚数大海戦[/gold]で得られる[gold]NP[/gold]を1ポイントにつき永続的に[blue]1[/blue]%増加させる。",
   "FGO_POWER_EXPLORATION_POINTS_POWER.smartDescription": "探索ポイントが[blue]{Amount}[/blue]。[gold]虚数脱出[/gold]はそれをすべて消費し、[gold]虚数大海戦[/gold]で得られる[gold]NP[/gold]を1ポイントにつき永続的に[blue]1[/blue]%増加させる。",
   "FGO_POWER_DEATH_OF_DEATH_POWER.title": "死の淵",
-  "FGO_POWER_DEATH_OF_DEATH_POWER.description": "[gold]ガッツ[/gold]が発動したとき、次のターンに2倍のダメージを与える。",
-  "FGO_POWER_DEATH_OF_DEATH_POWER.smartDescription": "[gold]ガッツ[/gold]が発動したとき、次のターンに2倍のダメージを与える。",
+  "FGO_POWER_DEATH_OF_DEATH_POWER.description": "復活した時、次のターンのダメージを2倍にする。",
+  "FGO_POWER_DEATH_OF_DEATH_POWER.smartDescription": "{Amount:cond:>1?次の[blue]{Amount}[/blue]回復活するたび|次に復活した時}、次のターンのダメージを2倍にする。",
   "FGO_POWER_AT_THE_WELL_POWER.title": "世界樹への生贄",
   "FGO_POWER_AT_THE_WELL_POWER.description": "次のターン、[gold]ガッツ[/gold]を得る。次に[gold]ガッツ[/gold]が発動したとき、カードを[blue]3[/blue]枚引き{energyPrefix:energyIcons(3)}を得る。次のターンに死亡する。",
   "FGO_POWER_AT_THE_WELL_POWER.smartDescription": "次のターン、[blue]{Amount}[/blue][gold]ガッツ[/gold]を得る。次に[gold]ガッツ[/gold]が発動したとき、カードを[blue]3[/blue]枚引き{energyPrefix:energyIcons(3)}を得る。次のターンに死亡する。",
@@ -184,5 +184,11 @@
   "FGO_POWER_SWORD_SHEATHING_POWER.smartDescription": "[gold]抜刀・神威[/gold]がプレイされるまで、他の[gold]アタック[/gold]のカードをプレイできない。",
   "FGO_POWER_CHARISMA_POWER.title": "カリスマ",
   "FGO_POWER_CHARISMA_POWER.description": "エナジーが足りなくてもカードをプレイできる。不足したエナジー1につき、1HPを失い1[gold]疲労[/gold]を得る。",
-  "FGO_POWER_CHARISMA_POWER.smartDescription": "エナジーが足りなくてもカードをプレイできる。不足したエナジー1につき、1HPを失い1[gold]疲労[/gold]を得る。"
+  "FGO_POWER_CHARISMA_POWER.smartDescription": "エナジーが足りなくてもカードをプレイできる。不足したエナジー1につき、1HPを失い1[gold]疲労[/gold]を得る。",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.title": "呪厄",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.description": "呪いが追加で発動する。",
+  "FGO_POWER_DISASTROUS_CURSE_POWER.smartDescription": "呪いが追加で[blue]{Amount}[/blue]回発動する。",
+  "FGO_POWER_MAGIC_BULLETS_POWER.title": "魔弾",
+  "FGO_POWER_MAGIC_BULLETS_POWER.description": "アタックのカードをプレイするとチャージを消費して強化する。チャージが尽きると魔弾が炸裂する。",
+  "FGO_POWER_MAGIC_BULLETS_POWER.smartDescription": "アタックのカードをプレイする時、チャージを[blue]1[/blue]層消費し、そのカードのダメージを[blue]{DamageBonusPercent}%[/blue]増加させる。\nチャージが0になると、すべての敵に[blue]{BurstDamage}[/blue]のダメージを与え、この能力を解除する。\n残りチャージ[blue]{Countdown}[/blue]／魔弾[blue]{Amount}[/blue]層。"
 }

@@ -22,6 +22,8 @@ public class CursePower : FgoPowerModel, IHealthBarForecastSource
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    private int TriggerCount => 1 + Owner.GetPowerAmount<DisastrousCursePower>();
+
     /// <summary>
     ///     生命条上「本回合将因诅呪失去的生命」。与原版中毒一致地过一遍
     ///     <see cref="Hook.ModifyDamage" />，使虚弱/易伤等修正体现在预测里。
@@ -31,13 +33,19 @@ public class CursePower : FgoPowerModel, IHealthBarForecastSource
         if (context.Creature.CombatState is not { } combatState) return [];
         if (Amount <= 0) return [];
 
-        var damage = Hook.ModifyDamage(combatState.RunState, combatState, context.Creature, null, Amount,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null, ModifyDamageHookType.All,
-            CardPreviewMode.None, out _);
-        if (damage <= 0m) return [];
+        var total = 0m;
+        for (var i = 0; i < TriggerCount; i++)
+        {
+            var damage = Hook.ModifyDamage(combatState.RunState, combatState, context.Creature, null, Amount,
+                ValueProp.Unblockable | ValueProp.Unpowered, null, null, ModifyDamageHookType.All,
+                CardPreviewMode.None, out _);
+            if (damage > 0m) total += damage;
+        }
+
+        if (total <= 0m) return [];
 
         var order = HealthBarForecastOrder.ForSideTurnStart(context.Creature, context.Creature.Side);
-        return HealthBarForecasts.Single((int)damage, ForecastColor,
+        return HealthBarForecasts.Single((int)total, ForecastColor,
             HealthBarForecastGrowthDirection.FromRight, order);
     }
 
@@ -45,8 +53,12 @@ public class CursePower : FgoPowerModel, IHealthBarForecastSource
         ICombatState combatState)
     {
         if (!participants.Contains(Owner)) return;
-        Flash();
-        await CreatureCmd.Damage(new BlockingPlayerChoiceContext(), Owner, Amount,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+        for (var i = 0; i < TriggerCount; i++)
+        {
+            if (!Owner.IsAlive) break;
+            Flash();
+            await CreatureCmd.Damage(new BlockingPlayerChoiceContext(), Owner, Amount,
+                ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+        }
     }
 }
