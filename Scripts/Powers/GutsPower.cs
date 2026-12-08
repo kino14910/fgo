@@ -1,5 +1,4 @@
 using Fgo.Scripts.Commands;
-using Fgo.Scripts.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -29,12 +28,5 @@ public class GutsPower : FgoPowerModel
         await ReviveCmd.Execute(creature, Amount);
         // 必须移除 this 而非 Remove<GutsPower>：后者按 p is GutsPower 匹配，会误删 NonStackableGutsPower。
         await PowerCmd.Remove(this);
-        await NotifyGutsRelics(creature);
-    }
-
-    internal static async Task NotifyGutsRelics(Creature creature)
-    {
-        if (creature.Player?.GetRelic<PhoenixFeather>() is { } feather)
-            await feather.OnGutsTriggered(creature);
     }
 }

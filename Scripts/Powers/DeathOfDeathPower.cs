@@ -19,15 +19,13 @@ public class DeathOfDeathPower : FgoPowerModel
         "res://Fgo/images/powers/big/TriggerAfterGutsPowerPower.png"
     );
 
-    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
-        decimal amount, Creature? applier,
-        CardModel? cardSource)
+    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
+        bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (power is GutsPower or NonStackableGutsPower)
-        {
-            Flash();
-            await PowerCmd.Apply<ShadowStepPower>(
-                choiceContext, Owner, 1m, Owner, ModelDb.Card<AbyssOfDeath>());
-        }
+        if (!wasRemovalPrevented || creature != Owner) return;
+        Flash();
+        await PowerCmd.Apply<ShadowStepPower>(
+            choiceContext, Owner, 1m, Owner, ModelDb.Card<AbyssOfDeath>());
+        await PowerCmd.Decrement(this);
     }
 }

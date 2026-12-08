@@ -91,6 +91,5 @@ public abstract class NonStackableGutsPower : GutsPower, IPowerExtraIconAmountLa
         Times--;
         if (Times <= 0)
             await PowerCmd.Remove(this);
-        await NotifyGutsRelics(creature);
     }
 }
