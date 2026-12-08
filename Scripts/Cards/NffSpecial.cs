@@ -22,11 +22,11 @@ public class NffSpecial() : FgoCardModel(1, CardType.Skill,
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
-        HoverTipFactory.FromCard<GunDealer>(),
-        HoverTipFactory.FromCard<Pistol>(),
-        HoverTipFactory.FromCard<SMG>(),
-        HoverTipFactory.FromCard<SniperRifle>(),
-        HoverTipFactory.FromCard<RocketLauncher>()
+        HoverTipFactory.FromCard<GunDealer>(IsUpgraded),
+        HoverTipFactory.FromCard<Pistol>(IsUpgraded),
+        HoverTipFactory.FromCard<SMG>(IsUpgraded),
+        HoverTipFactory.FromCard<SniperRifle>(IsUpgraded),
+        HoverTipFactory.FromCard<RocketLauncher>(IsUpgraded)
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>

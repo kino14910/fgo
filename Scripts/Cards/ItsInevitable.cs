@@ -10,7 +10,7 @@ using STS2RitsuLib.Cards.DynamicVars;
 
 namespace Fgo.Scripts.Cards;
 
-public class ItsInevitable() : FgoCardModel(1, CardType.Attack,
+public class ItsInevitable() : FgoCardModel(0, CardType.Attack,
     CardRarity.Common, TargetType.AllEnemies)
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -22,8 +22,8 @@ public class ItsInevitable() : FgoCardModel(1, CardType.Attack,
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        ModCardVars.Damage(6),
-        ModCardVars.Power<ItsInevitablePower>(3)
+        ModCardVars.Damage(4),
+        ModCardVars.Power<ItsInevitablePower>(2)
     ];
 
     protected override void OnUpgrade()
@@ -45,6 +45,6 @@ public class ItsInevitable() : FgoCardModel(1, CardType.Attack,
             DynamicVars[nameof(ItsInevitablePower)].BaseValue,
             Owner.Creature, this);
         await FgoField.Add(CombatState, FgoFieldId.Burning, 3);
-        await CardPileCmd.Add(CombatState!.CreateCard<Burn>(Owner), PileType.Hand);
+        await CardPileCmd.Add(CombatState!.CreateCard<Burn>(Owner), PileType.Discard);
     }
 }

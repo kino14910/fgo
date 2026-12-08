@@ -16,8 +16,8 @@ public class SwifterThanSound() : FgoCardModel(1, CardType.Attack,
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
-        HoverTipFactory.FromCard<InfiniteSuffering>(),
-        HoverTipFactory.FromCard<TheAbsoluteSword>(),
+        HoverTipFactory.FromCard<InfiniteSuffering>(IsUpgraded),
+        HoverTipFactory.FromCard<TheAbsoluteSword>(IsUpgraded),
         FgoHoverTipFactory.FromStar()
     ];
 

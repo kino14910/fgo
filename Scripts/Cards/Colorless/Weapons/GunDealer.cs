@@ -18,10 +18,10 @@ public class GunDealer() : FgoBaseCardModel(0, CardType.Skill,
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
-        HoverTipFactory.FromCard<Pistol>(),
-        HoverTipFactory.FromCard<SMG>(),
-        HoverTipFactory.FromCard<SniperRifle>(),
-        HoverTipFactory.FromCard<RocketLauncher>()
+        HoverTipFactory.FromCard<Pistol>(IsUpgraded),
+        HoverTipFactory.FromCard<SMG>(IsUpgraded),
+        HoverTipFactory.FromCard<SniperRifle>(IsUpgraded),
+        HoverTipFactory.FromCard<RocketLauncher>(IsUpgraded)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

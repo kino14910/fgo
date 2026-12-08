@@ -9,7 +9,7 @@ using STS2RitsuLib.Cards.DynamicVars;
 namespace Fgo.Scripts.Cards;
 
 public class CharismaOfConflict() : FgoCardModel(1, CardType.Attack,
-    CardRarity.Common, TargetType.AllEnemies)
+    CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [

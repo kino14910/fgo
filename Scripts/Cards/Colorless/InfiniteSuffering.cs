@@ -18,7 +18,7 @@ public class InfiniteSuffering() : FgoBaseCardModel(2, CardType.Attack,
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
     [
-        HoverTipFactory.FromCard<TheAbsoluteSword>(),
+        HoverTipFactory.FromCard<TheAbsoluteSword>(IsUpgraded),
         HoverTipFactory.FromPower<CriticalDamagePower>()
     ];
 

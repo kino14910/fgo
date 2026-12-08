@@ -23,6 +23,10 @@ public class Indomitable() : FgoCardModel(1, CardType.Power,
         ModCardVars.Power<IndomitablePower>(2)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Innate
+    ];
+
     protected override void OnUpgrade()
     {
         DynamicVars[nameof(IndomitableGutsPower)].UpgradeValueBy(8);
