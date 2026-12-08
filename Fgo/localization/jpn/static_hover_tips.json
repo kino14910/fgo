@@ -28,7 +28,7 @@
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.title": "水辺",
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]すべてのユニット[/blue]が[gold]ブロック[/gold]を[blue]3[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.title": "燃焼",
-  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]フィールド[/gold]：あなたのターンの終了時に、[blue]すべてのユニット[/blue]が[gold]燃焼[/gold]の現在のスタック数と同じダメージを受ける。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]フィールド[/gold]：あなたのターンの終了時に、[blue]すべての敵ユニット[/blue]が[gold]燃焼[/gold]の現在のスタック数と同じダメージを受ける。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.title": "暗黒",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.description": "[gold]フィールド[/gold]：あなたのターンの開始時に、[blue]すべてのユニット[/blue]が[gold]目潰し[/gold]を[blue]1[/blue]獲得する。\n毎ターンの開始時に、スタックが[blue]1[/blue]減少する。",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.title": "森",

@@ -192,7 +192,7 @@ public sealed class FgoBattleHooks() : HookedSingletonModel(HookType.Combat)
     }
 
     /// <summary>
-    ///     我方（玩家方）回合结束: 结算场地（燃烧 → 全体伤害）。
+    ///     我方（玩家方）回合结束: 结算场地（燃烧 → 仅敌方伤害）。
     ///     官方在 <c>EndPlayerTurnPhaseTwoInternal</c> 中以全体玩家为 participants 调用一次。
     /// </summary>
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,

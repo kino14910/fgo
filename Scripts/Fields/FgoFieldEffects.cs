@@ -66,7 +66,7 @@ public static class FgoFieldEffects
         var burningStacks = FgoField.StacksOf(combat, FgoFieldId.Burning);
         if (burningStacks <= 0) return;
 
-        var targets = LivingUnits(combat);
+        var targets = LivingEnemies(combat);
         if (targets.Count > 0)
             await CreatureCmd.Damage(choiceContext, targets, burningStacks, ValueProp.Unpowered,
                 null, null, null);
@@ -102,6 +102,11 @@ public static class FgoFieldEffects
     private static List<Creature> LivingAllies(ICombatState combat)
     {
         return combat.Allies.Where(static c => c.IsAlive).ToList();
+    }
+
+    private static List<Creature> LivingEnemies(ICombatState combat)
+    {
+        return combat.Enemies.Where(static c => c.IsAlive).ToList();
     }
 
     /// <summary>抵消 <c>PowerCmd.Apply</c> 对敌人的首次施加多人缩放，保证敌我层数一致。</summary>

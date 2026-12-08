@@ -28,7 +28,7 @@
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.title": "水边",
   "FGO_STATIC_HOVER_TIPS_FIELD_WATERSIDE.description": "[gold]场地[/gold]: 我方回合开始时，[blue]所有单位[/blue]获得[blue]3[/blue]点[gold]格挡[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.title": "燃烧",
-  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]场地[/gold]: 我方回合结束时，[blue]所有单位[/blue]受到等同于[gold]燃烧[/gold]当前层数的伤害。\n每回合开始时减少[blue]1[/blue]层。",
+  "FGO_STATIC_HOVER_TIPS_FIELD_BURNING.description": "[gold]场地[/gold]: 我方回合结束时，[blue]所有敌方单位[/blue]受到等同于[gold]燃烧[/gold]当前层数的伤害。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.title": "黑暗",
   "FGO_STATIC_HOVER_TIPS_FIELD_DARKNESS.description": "[gold]场地[/gold]: 我方回合开始时，[blue]所有单位[/blue]获得[blue]1[/blue]层[gold]盲目[/gold]。\n每回合开始时减少[blue]1[/blue]层。",
   "FGO_STATIC_HOVER_TIPS_FIELD_FOREST.title": "森林",
