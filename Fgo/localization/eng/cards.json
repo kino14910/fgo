@@ -363,5 +363,17 @@
   "FGO_CARD_MOON_RABBIT.title": "Dancing Under the Full Moon",
   "FGO_CARD_MOON_RABBIT.description": "Gain {CriticalDamagePower:diff()}% [gold]Critical Damage[/gold]. Heal {Heal:diff()} HP.\n[gold]Right-click[/gold] to switch forms.",
   "FGO_CARD_MOON_RABBIT_NAP.title": "Napping Under the Sun",
-  "FGO_CARD_MOON_RABBIT_NAP.description": "Gain {NpDamagePower:diff()}% [gold]NP Damage[/gold]. Prevent the next time you would lose HP.\n[gold]Right-click[/gold] to switch forms."
+  "FGO_CARD_MOON_RABBIT_NAP.description": "Gain {NpDamagePower:diff()}% [gold]NP Damage[/gold]. Prevent the next time you would lose HP.\n[gold]Right-click[/gold] to switch forms.",
+  "FGO_CARD_GUILLOTINE_RICANANTE.title": "Guillotine Ricanante",
+  "FGO_CARD_GUILLOTINE_RICANANTE.description": "Apply {CursePower:diff()} [gold]Evil Curse[/gold] to ALL enemies.",
+  "FGO_CARD_POLARIS_CIRCULATION.title": "Polaris Circulation",
+  "FGO_CARD_POLARIS_CIRCULATION.description": "Gain {NpRatePower:diff()} [gold]NP Rate[/gold].\nDeal {Damage:diff()} damage to ALL enemies.",
+  "FGO_CARD_KYOURANDOTOU_AKURYOUSAFU.title": "Kyourandotou Akuryousafu",
+  "FGO_CARD_KYOURANDOTOU_AKURYOUSAFU.description": "Deal {Damage:diff()} damage to ALL enemies.\nApply {CursePower:diff()} [gold]Evil Curse[/gold], {DoomPower:diff()} [gold]Doom[/gold] and {DisastrousCursePower:diff()} [gold]Disastrous Curse[/gold] to ALL enemies.\n[gold]Evil Curse[/gold] triggers {DisastrousCursePower:diff()} additional time(s).",
+  "FGO_CARD_STELLA.title": "Stella",
+  "FGO_CARD_STELLA.description": "Deal {Damage:diff()} damage to ALL enemies.\nThen die.",
+  "FGO_CARD_SHINAZU_ICHIMONJI.title": "Shinazu Ichimonji",
+  "FGO_CARD_SHINAZU_ICHIMONJI.description": "Gain {GutsPower:diff()} [gold]Guts[/gold].\nDeal {Damage:diff()} damage.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] and {WeakPower:diff()} [gold]Weak[/gold].",
+  "FGO_CARD_SONG_OF_GRAIL.title": "Song of Grail",
+  "FGO_CARD_SONG_OF_GRAIL.description": "All allies heal {Heal:diff()} HP and gain {GutsPower:diff()} [gold]Guts[/gold]."
 }

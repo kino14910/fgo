@@ -363,5 +363,17 @@
   "FGO_CARD_MOON_RABBIT.title": "月下逍遥",
   "FGO_CARD_MOON_RABBIT.description": "{CriticalDamagePower:diff()}%の[gold]クリティカルダメージ[/gold]を得る。{Heal:diff()}HPを回復する。\n[gold]右クリック[/gold]で形態を切り替える。",
   "FGO_CARD_MOON_RABBIT_NAP.title": "悠然午睡",
-  "FGO_CARD_MOON_RABBIT_NAP.description": "{NpDamagePower:diff()}%の[gold]宝具威力[/gold]を得る。次にHPを失う時、それを防ぐ。\n[gold]右クリック[/gold]で形態を切り替える。"
+  "FGO_CARD_MOON_RABBIT_NAP.description": "{NpDamagePower:diff()}%の[gold]宝具威力[/gold]を得る。次にHPを失う時、それを防ぐ。\n[gold]右クリック[/gold]で形態を切り替える。",
+  "FGO_CARD_GUILLOTINE_RICANANTE.title": "嘲笑る断頭台",
+  "FGO_CARD_GUILLOTINE_RICANANTE.description": "すべての敵に{CursePower:diff()}層の[gold]呪い[/gold]を与える。",
+  "FGO_CARD_POLARIS_CIRCULATION.title": "極星天球殻循環",
+  "FGO_CARD_POLARIS_CIRCULATION.description": "[gold]黄金律[/gold]を{NpRatePower:diff()}層得る。\nすべての敵に{Damage:diff()}ダメージを与える。",
+  "FGO_CARD_KYOURANDOTOU_AKURYOUSAFU.title": "狂瀾怒濤・悪霊左府",
+  "FGO_CARD_KYOURANDOTOU_AKURYOUSAFU.description": "すべての敵に{Damage:diff()}ダメージを与える。\nすべての敵に{CursePower:diff()}層の[gold]呪い[/gold]、{DoomPower:diff()}層の[gold]破滅[/gold]、{DisastrousCursePower:diff()}層の[gold]呪厄[/gold]を与える。\n[gold]呪い[/gold]は追加で{DisastrousCursePower:diff()}回発動する。",
+  "FGO_CARD_STELLA.title": "ステラ",
+  "FGO_CARD_STELLA.description": "すべての敵に{Damage:diff()}ダメージを与える。\nその後、死亡する。",
+  "FGO_CARD_SHINAZU_ICHIMONJI.title": "死未遂一文字",
+  "FGO_CARD_SHINAZU_ICHIMONJI.description": "{GutsPower:diff()}層の[gold]ガッツ[/gold]を得る。\n{Damage:diff()}ダメージを与える。\n{VulnerablePower:diff()}層の[gold]弱体[/gold]と{WeakPower:diff()}層の[gold]脱力[/gold]を与える。",
+  "FGO_CARD_SONG_OF_GRAIL.title": "白き聖杯よ、詠唱せよ",
+  "FGO_CARD_SONG_OF_GRAIL.description": "すべての味方は{Heal:diff()}HPを回復し、{GutsPower:diff()}層の[gold]ガッツ[/gold]を得る。"
 }

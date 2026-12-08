@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq44hs2pg140f"
-path="res://.godot/imported/TeslaCoil.png-d2319624b0f24882717cea272a962f37.ctex"
+uid="uid://bs0oagr4ilq2x"
+path="res://.godot/imported/SongOfGrail.png-a8d1bf427438eff8f980612a14bac6a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Fgo/images/cards/TeslaCoil.png"
-dest_files=["res://.godot/imported/TeslaCoil.png-d2319624b0f24882717cea272a962f37.ctex"]
+source_file="res://Fgo/images/cards/noble/SongOfGrail.png"
+dest_files=["res://.godot/imported/SongOfGrail.png-a8d1bf427438eff8f980612a14bac6a3.ctex"]
 
 [params]
 
