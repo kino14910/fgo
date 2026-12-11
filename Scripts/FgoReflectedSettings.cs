@@ -39,7 +39,6 @@ public class FgoReflectedSettings
     public const string BaseNpPerCostEntryId = "baseNpPerCost";
     public const string EnablePadoruEntryId = "enablePadoru";
     public const string EnableNoCostNoblePhantasmEntryId = "enableNoCostNoblePhantasm";
-    public const string OpenNobleDeckKeyEntryId = "openNobleDeckKey";
     public const string CharacterSkinEntryId = "characterSkin";
 
     private static bool _reflected;
@@ -79,12 +78,6 @@ public class FgoReflectedSettings
         DescriptionLocKey = "FGO_SETTINGS_UI_CHARACTER_SKIN.hover.desc")]
     [ModSettingsBinding(Source = ModSettingsReflectionBindingSource.Global, DataKey = "character_skin")]
     public static CharacterSkinId CharacterSkin { get; set; } = CharacterSkinId.Chaldea;
-
-    [ModSettingsKeyBinding(OpenNobleDeckKeyEntryId, "general", AllowModifierCombos = true, AllowModifierOnly = false,
-        Label = "打开宝具牌堆 (Noble Deck)",
-        Description = "战斗内按下此键打开 Noble Deck 宝具牌堆界面；可在设置中重新绑定。")]
-    [ModSettingsBinding(Source = ModSettingsReflectionBindingSource.Global, DataKey = "open_noble_deck_key")]
-    public static string OpenNobleDeckKeyBinding { get; set; } = "N";
 
     /// <summary>
     ///     RitsuLib 的 [ModSettingsBinding] 静态镜像是「随设置 UI 读写时同步」的，游戏启动时不会把

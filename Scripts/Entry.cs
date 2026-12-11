@@ -12,17 +12,14 @@ using Fgo.Scripts.Utils;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib;
-using STS2RitsuLib.CardPiles.Nodes;
 using STS2RitsuLib.Content;
 using STS2RitsuLib.Interactions.RightClick;
 using STS2RitsuLib.Interop;
 using STS2RitsuLib.Networking.ManagedActions;
 using STS2RitsuLib.Patching.Core;
 using STS2RitsuLib.RunData;
-using STS2RitsuLib.RuntimeInput;
 
 // using Fgo.Scripts.Utils;
 
@@ -39,7 +36,6 @@ public class Entry
     private static IDisposable? _runLoadedSubscription;
     private static IDisposable? _gameReadySubscription;
     private static IDisposable? _mainMenuReadySubscription;
-    private static IRuntimeHotkeyHandle? _nobleDeckHotkey;
 
     /// <summary>
     ///     局内保存的 FGO 玩家状态（令咒数量等）。
@@ -160,7 +156,6 @@ public class Entry
     private static void OnMainMenuReady(MainMenuReadyEvent evt)
     {
         FgoReflectedSettings.ReflectBoundValues();
-        RegisterNobleDeckHotkey();
     }
 
     private static void OnRunStarted(RunStartedEvent evt)
@@ -214,54 +209,6 @@ public class Entry
     private static void OnGameReady(GameReadyEvent evt)
     {
         FgoReflectedSettings.ReflectBoundValues();
-
-        RegisterNobleDeckHotkey();
-    }
-
-    /// <summary>
-    ///     N 快捷键回调: 找到顶栏 NobleDeck 按钮并触发打开。
-    ///     若按钮不存在（非 FGO 角色）或未绑定 player，则什么都不做。
-    /// </summary>
-    private static void OnNobleDeckHotkey()
-    {
-        var globalUi = NRun.Instance?.GlobalUi;
-        if (globalUi == null) return;
-        var button = globalUi.FindChild("ModCardPileButton_FGO_CARDPILE_NOBLE", true, false) as NModCardPileButton;
-        button?.TriggerOpen();
-    }
-
-    /// <summary>
-    ///     从设置页读取 NobleDeck 快捷键绑定并注册到 RitsuLib 运行时热键路由器。
-    ///     绑定串为空（用户在设置中清空）时跳过注册；重复调用会先释放旧句柄避免重复注册。
-    /// </summary>
-    private static void RegisterNobleDeckHotkey()
-    {
-        _nobleDeckHotkey?.Dispose();
-        _nobleDeckHotkey = null;
-
-        var binding = FgoReflectedSettings.OpenNobleDeckKeyBinding;
-        if (string.IsNullOrWhiteSpace(binding))
-        {
-            Logger.Warn("[Fgo] NobleDeck hotkey binding is empty; skipping registration.");
-            return;
-        }
-
-        try
-        {
-            _nobleDeckHotkey = RuntimeHotkeyService.Register(
-                binding,
-                OnNobleDeckHotkey,
-                new RuntimeHotkeyOptions
-                {
-                    Id = "fgo_open_noble_deck",
-                    DebugName = "FGO NobleDeck viewer"
-                });
-            Logger.Info($"[Fgo] Registered NobleDeck hotkey '{binding}'.");
-        }
-        catch (Exception ex)
-        {
-            Logger.ErrorNoTrace($"[Fgo] Failed to register NobleDeck hotkey '{binding}': {ex}");
-        }
     }
 
     private static void DisableMod()

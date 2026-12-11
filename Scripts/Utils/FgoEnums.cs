@@ -1,4 +1,5 @@
 using Fgo.Scripts.Character;
+using Godot;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using STS2RitsuLib;
 using STS2RitsuLib.CardPiles;
@@ -7,6 +8,10 @@ namespace Fgo.Scripts.Utils;
 
 public static class FgoEnums
 {
+    public const string OpenNobleDeckAction = "fgo_open_noble_deck";
+
+    private static readonly StringName OpenNobleDeckActionName = new(OpenNobleDeckAction);
+
     public static PileType NobleDeck { get; private set; }
 
     public static CardRarity NoblePhantasm { get; private set; }
@@ -27,6 +32,8 @@ public static class FgoEnums
 
     public static void Initialize(string modId)
     {
+        EnsureOpenNobleDeckInputAction();
+
         NobleDeck = ModCardPileRegistry.For(modId)
             .RegisterOwned("Noble", new ModCardPileSpec
             {
@@ -35,6 +42,7 @@ public static class FgoEnums
                 Style = ModCardPileUiStyle.TopBarDeck,
                 IconPath = $"res://{modId}/images/ui/noble_deck_button.png",
                 View = ModCardPileViewSpec.DeckLike,
+                Hotkeys = [OpenNobleDeckAction],
                 VisibleWhen = ctx =>
                     ctx.Player is null || ctx.Player.Character is FgoCharacter
             }).PileType;
@@ -64,5 +72,23 @@ public static class FgoEnums
             }).PileType;
 
         NoblePhantasm = RitsuLibFramework.RegisterDynamicEnumValue<CardRarity>(modId, "NoblePhantasm");
+    }
+
+    private static void EnsureOpenNobleDeckInputAction()
+    {
+        if (!InputMap.HasAction(OpenNobleDeckActionName))
+            InputMap.AddAction(OpenNobleDeckActionName);
+
+        foreach (var inputEvent in InputMap.ActionGetEvents(OpenNobleDeckActionName))
+            if (inputEvent is InputEventKey key && (key.Keycode == Key.N || key.PhysicalKeycode == Key.N))
+                return;
+
+        InputMap.ActionAddEvent(
+            OpenNobleDeckActionName,
+            new InputEventKey
+            {
+                Keycode = Key.N,
+                PhysicalKeycode = Key.N
+            });
     }
 }
