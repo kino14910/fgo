@@ -40,7 +40,7 @@ public class RocketLauncher() : FgoBaseCardModel(0, CardType.Attack,
             .WithHitFx("vfx/vfx_fire_burst")
             .Execute(choiceContext);
 
-        var others = combat.HittableEnemies.Where(enemy => enemy != target && enemy.IsAlive).ToList();
+        var others = combat.HittableEnemies.Where(enemy => enemy != target).ToList();
         foreach (var enemy in others)
             await DamageCmd.Attack(damage / 2m)
                 .FromCard(this, cardPlay)
