@@ -28,5 +28,6 @@
   "FGO_SETTINGS_UI_ENABLE_QUEEN_MORGAN.hover.desc": "女王モルガンを敵遭遇戦として有効にする。「敵を有効にする」をオンにする必要がある。",
   "FGO_SETTINGS_UI_GENERAL.title": "基本設定",
   "FGO_SETTINGS_UI_CHARACTER_SKIN.title": "キャラクターのスキン",
-  "FGO_SETTINGS_UI_CHARACTER_SKIN.hover.desc": "主人公のスキンを選択する（0-18；名前はキャラクター選択の設定パネルを参照）。"
+  "FGO_SETTINGS_UI_CHARACTER_SKIN.hover.desc": "主人公のスキンを選択する（0-18；名前はキャラクター選択の設定パネルを参照）。",
+  "INPUT_SETTINGS.INPUT_TITLE.fgoOpenNobleDeck": "宝具デッキを開く"
 }

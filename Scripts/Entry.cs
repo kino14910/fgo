@@ -56,6 +56,7 @@ public class Entry
         FgoSkinSync.Init();
         FgoNobleDeckSync.Init();
         FgoQuartzSync.Init();
+        FgoNobleDeckHotkey.Initialize();
         FgoEnums.Initialize(ModId);
         FgoCombatUi.Initialize();
 
@@ -105,6 +106,14 @@ public class Entry
             charSelectPatcher,
             DisableMod,
             "Character select settings patcher failed; in-run settings panel will not work.");
+
+        var inputSettingsPatcher = RitsuLibFramework.CreatePatcher(ModId, "input_settings");
+        inputSettingsPatcher.RegisterPatch<FgoInputSettingsReadyPatch>();
+        inputSettingsPatcher.RegisterPatch<FgoInputSettingsResetPatch>();
+        RitsuLibFramework.ApplyRequiredPatcher(
+            inputSettingsPatcher,
+            DisableMod,
+            "Input settings patcher failed; Noble Deck hotkey rebinding will not appear.");
 
         var cardCostPatcher = RitsuLibFramework.CreatePatcher(ModId, "card_cost");
         cardCostPatcher.RegisterPatch<FgoCharismaCostPatch>();
