@@ -26,7 +26,7 @@ public class InvinciblePower : FgoPowerModel
 
     public override decimal ModifyHpLostAfterOsty(
         Creature target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (!CombatManager.Instance.IsInProgress) return amount;
         if (target != Owner) return amount;

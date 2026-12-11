@@ -18,7 +18,7 @@ public class AntiPurgeDefensePower : FgoPowerModel
     ///     trigger first so that this power doesn't have to decrement.
     /// </summary>
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != Owner) return amount;
         return 0m;
