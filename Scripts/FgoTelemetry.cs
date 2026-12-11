@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Telemetry;
@@ -35,8 +36,18 @@ public static class FgoTelemetry
                 TelemetryRequest.RunHistoryFiltered(
                     ModSettingsText.Literal(
                         "发送 run-history，用来分析平衡性。"),
-                    // 只上报到达 7 层以上的对局，排除开局即结束的短局
-                    static ctx => ctx.SourceData is RunEndedEvent evt && evt.Run.FloorReached > 6,
+                    static ctx =>
+                    {
+                        if (ctx.SourceData is not RunEndedEvent evt)
+                            return false;
+
+                        var mode = evt.Run.GameMode;
+                        if (mode is not (GameMode.Standard or GameMode.Blitz or GameMode.Dread))
+                            return false;
+
+                        var minFloor = mode == GameMode.Blitz ? 5 : 8;
+                        return evt.Run.FloorReached >= minFloor;
+                    },
                     [
                         "other.mod/challenge_context"
                     ]),
