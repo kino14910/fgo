@@ -13,7 +13,7 @@
   "FGO_RELIC_LOCK_CHOCOLATE.description": "Gain {energyPrefix:energyIcons(1)} at the start of your turn. At the start of combat, gain [blue]1[/blue] [gold]Evil Curse[/gold].",
   "FGO_RELIC_LOCK_CHOCOLATE.flavor": "Make a choice and give it to someone important to you.",
   "FGO_RELIC_STARGAZER_TEAPOT.title": "Stargazer Teapot",
-  "FGO_RELIC_STARGAZER_TEAPOT.description": "Whenever you use a potion, gain [blue]2[/blue] [gold]Guts[/gold].",
+  "FGO_RELIC_STARGAZER_TEAPOT.description": "Whenever you use a potion, gain {GutsPower:diff()} [gold]Guts[/gold].",
   "FGO_RELIC_STARGAZER_TEAPOT.flavor": "Drink it and deepen the bonds.",
   "FGO_RELIC_FAN_NIGHT.title": "Fan Night",
   "FGO_RELIC_FAN_NIGHT.description": "Whenever you break an enemy's [gold]Block[/gold] the first time each combat, heal for [blue]20%[/blue] of your MAX HP.",

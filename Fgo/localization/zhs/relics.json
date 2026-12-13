@@ -16,7 +16,7 @@
   "FGO_RELIC_LOCK_CHOCOLATE.description": "在每回合开始时获得 {energyPrefix:energyIcons(1)} 。在战斗开始时，你获得 1 层[gold]诅呪[/gold]。",
   "FGO_RELIC_LOCK_CHOCOLATE.flavor": "做出选择，送给你重要的人。",
   "FGO_RELIC_STARGAZER_TEAPOT.title": "占星茶壶",
-  "FGO_RELIC_STARGAZER_TEAPOT.description": "使用药水时，获得2层[gold]毅力[/gold]。",
+  "FGO_RELIC_STARGAZER_TEAPOT.description": "使用药水时，获得{GutsPower:diff()}层[gold]毅力[/gold]。",
   "FGO_RELIC_STARGAZER_TEAPOT.flavor": "喝下它，加深羁绊。",
   "FGO_RELIC_FAN_NIGHT.title": "彻夜折扇",
   "FGO_RELIC_FAN_NIGHT.description": "每当你突破敌人的*格挡时，给予其2层 虚弱 。",

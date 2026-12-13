@@ -13,7 +13,7 @@
   "FGO_RELIC_LOCK_CHOCOLATE.description": "自分のターンの開始時に{energyPrefix:energyIcons(1)}を得る。戦闘開始時、[gold]呪い[/gold]を[blue]1[/blue]得る。",
   "FGO_RELIC_LOCK_CHOCOLATE.flavor": "選んで、大切な人に渡そう。",
   "FGO_RELIC_STARGAZER_TEAPOT.title": "占星者のティーポット",
-  "FGO_RELIC_STARGAZER_TEAPOT.description": "ポーションを使うたび、[gold]ガッツ[/gold]を[blue]2[/blue]得る。",
+  "FGO_RELIC_STARGAZER_TEAPOT.description": "ポーションを使うたび、{GutsPower:diff()}[gold]ガッツ[/gold]を得る。",
   "FGO_RELIC_STARGAZER_TEAPOT.flavor": "飲んで、絆を深めよう。",
   "FGO_RELIC_FAN_NIGHT.title": "徹夜の扇",
   "FGO_RELIC_FAN_NIGHT.description": "各戦闘で初めて敵の[gold]ブロック[/gold]を破ったとき、最大HPの[blue]20%[/blue]を回復する。",
