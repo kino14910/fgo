@@ -66,7 +66,7 @@
   "FGO_CARD_MANA_BURST_GEMS.title": "绝对豪运宝石圈",
   "FGO_CARD_MANA_BURST_GEMS.description": "在你的回合结束时，获得{ManaBurstGemsPower:diff()}点[gold]力量[/gold]。你在这个回合内不能再抽任何牌。",
   "FGO_CARD_EXECUTIONER.title": "刽子手",
-  "FGO_CARD_EXECUTIONER.description": "造成{Damage:diff()}点伤害。\n给予{StrengthPower:diff()}点[gold]力量[/gold]。\n获得{energyPrefix:energyIcons(1)}。",
+  "FGO_CARD_EXECUTIONER.description": "造成{Damage:diff()}点伤害。\n给予其{StrengthPower:diff()}点[gold]力量[/gold]。\n获得{energyPrefix:energyIcons(1)}。",
   "FGO_CARD_HEROIC_KING.title": "十二辉剑",
   "FGO_CARD_HEROIC_KING.description": "随机对敌人造成{Damage:diff()}点伤害{Hits:diff()}次。\n获得一层[gold]王威[/gold]。额外造成[gold]王威[/gold]次数伤害。",
   "FGO_CARD_THE_ONE_WHO_SAW_IT_ALL.title": "见证一切之人",
