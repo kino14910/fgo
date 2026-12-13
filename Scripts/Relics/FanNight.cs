@@ -11,7 +11,7 @@ namespace Fgo.Scripts.Relics;
 [RegisterRelic(typeof(SharedRelicPool))]
 public class FanNight : FgoRelic
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Uncommon;
 
     public override async Task AfterBlockBroken(PlayerChoiceContext choiceContext, Creature target, Creature? breaker)
     {

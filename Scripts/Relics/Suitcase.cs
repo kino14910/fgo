@@ -5,7 +5,7 @@ namespace Fgo.Scripts.Relics;
 
 public class Suitcase : FgoRelic
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Uncommon;
 
     public override async Task BeforeCombatStartLate()
     {
