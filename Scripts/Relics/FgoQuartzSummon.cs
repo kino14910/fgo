@@ -7,7 +7,9 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.Capstones;
+using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
+using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Random;
 
 namespace Fgo.Scripts.Relics;
@@ -22,7 +24,7 @@ internal static class FgoQuartzSummon
     internal static bool RightClickSuppressed { get; set; }
 
     /// <summary>
-    ///     仅在本地预检调用：地图 / capstone 是本地 UI 状态，放进各端重放的动作会造成状态分歧。
+    ///     仅在本地预检调用：地图 / capstone / 选卡界面是本地 UI 状态，放进各端重放的动作会造成状态分歧。
     ///     地图打开时 NOverlayStack.HideOverlays 会隐藏选卡界面，点击会穿透到地图节点。
     /// </summary>
     internal static bool CanOpenSelection()
@@ -30,6 +32,7 @@ internal static class FgoQuartzSummon
         if (RightClickSuppressed) return false;
         if (NMapScreen.Instance?.IsOpen == true) return false;
         if (NCapstoneContainer.Instance?.InUse == true) return false;
+        if (NOverlayStack.Instance?.GetChildren().Any(n => n is ICardSelectionScreen) == true) return false;
         return true;
     }
 
