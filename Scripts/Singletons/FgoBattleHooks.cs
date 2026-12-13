@@ -247,10 +247,7 @@ public sealed class FgoBattleHooks() : HookedSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatVictory(CombatRoom room)
     {
-        var state = CombatManager.Instance.DebugOnlyGetState();
-        if (state == null) return;
-
-        foreach (var player in state.Players.Where(p => p.Character is FgoCharacter))
+        foreach (var player in room.CombatState.Players.Where(p => p.Character is FgoCharacter))
         {
             var playerState = Get(player);
             await playerState.SaveCommandSpellToRunState(player);
