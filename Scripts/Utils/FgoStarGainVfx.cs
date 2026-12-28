@@ -93,17 +93,15 @@ public partial class FgoStarGainVfx : Label
             globalPosition = size * new Vector2(0.25f, 0.5f);
         }
 
+        Control? container = NCombatRoom.Instance?.CombatVfxContainer ?? NRun.Instance?.GlobalUi;
+        if (container == null) return Task.CompletedTask;
+
         var vfx = new FgoStarGainVfx
         {
             Text = $"+{amount}✨",
             _globalSpawnPosition = globalPosition
         };
-
-        var container = NCombatRoom.Instance?.CombatVfxContainer;
-        if (container != null)
-            container.AddChildSafely(vfx);
-        else
-            NRun.Instance.GlobalUi.AddChildSafely(vfx);
+        container.AddChildSafely(vfx);
         return Task.CompletedTask;
     }
 }
