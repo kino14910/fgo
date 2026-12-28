@@ -24,18 +24,30 @@ public class SaintQuartz : FgoRelic, IModRightClickableRelic
 
     public bool CanHandleRightClickLocal(ModRightClickContext context)
     {
+        if (Owner == null) return false;
         if (!FgoQuartzSummon.CanOpenSelection()) return false;
         if (FgoConfigSync.IsNetworkedRun() && !LocalContext.IsMe(Owner)) return false;
-        return QuartzCounter >= CostPerChoice;
+        return true;
+    }
+
+    public bool CanExecuteRightClick(ModRightClickExecutionContext context)
+    {
+        return Owner != null && QuartzCounter >= CostPerChoice;
     }
 
     /// <summary>
     ///     右键托管动作在各端重放，CardSelectCmd 自带本地弹界面 / 远端等待的选择同步；
     ///     GameActionPlayerChoiceContext 会挂起当前动作让出队列，不会堵住其它玩家。
-    ///     计数守卫放在结算里，避免各端计数短暂滞后时只有部分端进入选择协议。
+    ///     计数是可变状态，门控放在 CanExecuteRightClick；此处与 Settle 再各兜底一次。
     /// </summary>
     public async Task OnRightClick(ModRightClickExecutionContext context)
     {
+        if (Owner == null || QuartzCounter < CostPerChoice)
+        {
+            Flash();
+            return;
+        }
+
         if (context.PlayerChoiceContext is not { } choiceContext) return;
 
         var player = context.Player;

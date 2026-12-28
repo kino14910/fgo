@@ -169,6 +169,8 @@ public class Entry
 
     private static void OnRunStarted(RunStartedEvent evt)
     {
+        // 抑制位是进程级静态状态，跨局可能残留；进入新局时复位（事件打开时会重新置位）。
+        FgoQuartzSummon.RightClickSuppressed = false;
         FgoConfigSync.SyncAtRunStart(RunManager.Instance);
         FgoSkinSync.OnSessionBound();
         LoadCommandSpellForFgoPlayers(evt.RunState);
@@ -179,6 +181,8 @@ public class Entry
 
     private static void OnRunLoaded(RunLoadedEvent evt)
     {
+        // 读档可能离开事件房或跳过事件结束回调，复位后再由重建的 FinalUnderworld 重新置位。
+        FgoQuartzSummon.RightClickSuppressed = false;
         FgoConfigSync.SyncAtRunStart(RunManager.Instance);
         LoadCommandSpellForFgoPlayers(evt.RunState);
         InitializeNobleDecks(evt.RunState);

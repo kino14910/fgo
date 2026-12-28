@@ -41,8 +41,8 @@ public static class FgoQuartzSync
     }
 
     /// <summary>
-    ///     读档后由 Entry.OnRunLoaded 调用：客户端标记「跳过下一次房间进入自增」（抵消读档重放当前房间），
-    ///     主机/单机则把权威计数广播一次兜底（单机无对端，仅本地缓存、无害）。
+    ///     读档后由 Entry.OnRunLoaded 调用：客户端标记「跳过下一次房间进入自增」（抵消读档重放当前房间）；
+    ///     联机主机把权威计数广播一次兜底，单机无对端不发送。
     /// </summary>
     public static void OnRunLoaded(RunState? runState)
     {
@@ -82,12 +82,12 @@ public static class FgoQuartzSync
     }
 
     /// <summary>
-    ///     本地发生【不会被复制的】圣晶石计数变化后调用（典型：右键抽取消耗）。
+    ///     本地发生【不会被复制的】圣晶石计数变化后调用（典型：右键抽取消耗、事件献上圣晶石）。
     ///     increment（AfterRoomEntered）是被复制的房间动作，各端本地自增即一致，无需广播；
-    ///     但右键消耗只在拥有者本机运行（其余端提前 return），而 QuartzCount 存于主机权威的
+    ///     但右键消耗与事件选项只在拥有者本机产生副作用，而 QuartzCount 存于主机权威的
     ///     PlayerRunSavedData（客户端写不回传主机）——若不上报，主机侧该玩家计数永远不减，
     ///     且下次主机 BroadcastAll 会把客户端已扣的值覆盖回旧值。故由拥有者把最新计数上报/广播：
-    ///     客户端发往主机，主机广播全员（并在收到客户端的值时转发给其它队友）。
+    ///     客户端发往主机，主机广播全员（并在收到客户端的值时转发给其它队友）；单机无对端不发送。
     /// </summary>
     public static void NotifyLocalCount(Player? player)
     {
@@ -95,6 +95,7 @@ public static class FgoQuartzSync
         {
             if (player == null) return;
             var netService = RunManager.Instance.NetService;
+            if (netService == null || netService.Type == NetGameType.Singleplayer) return;
 
             var count = Entry.RunState.Get(player).QuartzCount;
             var msg = new QuartzSyncMessage(player.NetId, count);

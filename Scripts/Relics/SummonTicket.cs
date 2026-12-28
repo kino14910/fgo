@@ -21,13 +21,25 @@ public class SummonTicket : FgoRelic, IModRightClickableRelic
 
     public bool CanHandleRightClickLocal(ModRightClickContext context)
     {
+        if (Owner == null) return false;
         if (!FgoQuartzSummon.CanOpenSelection()) return false;
         if (FgoConfigSync.IsNetworkedRun() && !LocalContext.IsMe(Owner)) return false;
-        return QuartzCounter >= CostPerChoice;
+        return true;
+    }
+
+    public bool CanExecuteRightClick(ModRightClickExecutionContext context)
+    {
+        return Owner != null && QuartzCounter >= CostPerChoice;
     }
 
     public async Task OnRightClick(ModRightClickExecutionContext context)
     {
+        if (Owner == null || QuartzCounter < CostPerChoice)
+        {
+            Flash();
+            return;
+        }
+
         if (context.PlayerChoiceContext is not { } choiceContext) return;
 
         var player = context.Player;

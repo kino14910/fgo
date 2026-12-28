@@ -19,7 +19,10 @@ public abstract class FgoRelic : ModRelicTemplate
     protected int QuartzCounter
     {
         get => Entry.RunState.Get(Owner).QuartzCount;
-        set => Entry.RunState.Modify(Owner, data => data.QuartzCount = value);
+        set
+        {
+            Entry.RunState.Modify(Owner, data => data.QuartzCount = value);
+        }
     }
 
     /// <summary>
@@ -43,8 +46,8 @@ public abstract class FgoRelic : ModRelicTemplate
     }
 
     /// <summary>
-    ///     扣除圣晶石计数并刷新高亮。由抽取结算（FgoQuartzSummon.Settle）在所有端确定性调用：
-    ///     主机侧的写入是权威值，客户端的写入会被主机的广播覆盖，因此各端都执行不会算重。
+    ///     扣除圣晶石计数并刷新高亮。仅由本地拥有者在抽取结算（FgoQuartzSummon.Settle）中调用，
+    ///     随后经 FgoQuartzSync.NotifyLocalCount 上报/广播，避免各端重放时重复扣费。
     /// </summary>
     internal void SpendQuartz(int amount)
     {

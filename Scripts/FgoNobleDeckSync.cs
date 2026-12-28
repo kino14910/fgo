@@ -77,7 +77,7 @@ public static class FgoNobleDeckSync
 
     private static void OnHandshake()
     {
-        // 每端都把自已拥有的牌堆作为权威内容主动推一次，即使本局没改动：「只在改动时广播」无法把基线内容发给主机，会致手牌分歧。
+        // 联机时每端都把自已拥有的牌堆作为权威内容主动推一次，即使本局没改动：「只在改动时广播」无法把基线内容发给主机，会致手牌分歧。
         LocalEpoch = DateTime.UtcNow.Ticks;
 
         var netService = RunManager.Instance.NetService;
@@ -93,7 +93,7 @@ public static class FgoNobleDeckSync
     /// <summary>
     ///     把【本机拥有的】FGO 玩家 NobleDeck 作为权威内容各推一次（即使本局没改动过、版本仍为 0）。
     ///     与 <see cref="BroadcastOwnDeck" /> 的区别：不递增版本号 —— 内容并没有变化，这里只是补发基线，
-    ///     让所有端都能拿到拥有者的真实牌堆内容，而不是各自本地播种的猜测。
+    ///     让所有端都能拿到拥有者的真实牌堆内容，而不是各自本地播种的猜测。单机无对端，发送时直接跳过。
     /// </summary>
     private static void BroadcastOwnDecks()
     {
@@ -125,7 +125,7 @@ public static class FgoNobleDeckSync
     ///     会带着本机的 Epoch/Version 冒充权威内容，覆盖真正的拥有者牌堆（Epoch 最大的端胜出），
     ///     且抬高 AppliedEpoch 后让拥有者的后续快照被永久丢弃 → 各端候选列表错位 → np_button 分歧。
     /// </summary>
-    public static void NotifyAdd(Player? player, ModelId? cardId)
+    public static void NotifyAdd(Player? player)
     {
         try
         {
@@ -204,7 +204,7 @@ public static class FgoNobleDeckSync
 
     /// <summary>
     ///     拥有者本地改动后把整堆快照广播出去。客户端发往主机（主机再转发给其它队友），
-    ///     主机/单机直接广播。
+    ///     主机直接广播；单机无对端，发送时直接跳过。
     /// </summary>
     private static void BroadcastOwnDeck(Player player)
     {
@@ -215,12 +215,13 @@ public static class FgoNobleDeckSync
     }
 
     /// <summary>
-    ///     把某个玩家 NobleDeck 的当前内容作为整堆快照发出去（客户端发往主机，主机 / 单机直接广播）。
+    ///     把某个玩家 NobleDeck 的当前内容作为整堆快照发出去（客户端发往主机，主机直接广播；单机无对端跳过）。
     ///     版本号由调用方决定：本地改动用递增后的版本，握手补发基线用当前版本（可能仍为 0）。
     /// </summary>
     private static void SendOwnDeckSnapshot(Player player, int version)
     {
         var netService = RunManager.Instance.NetService;
+        if (netService == null || netService.Type == NetGameType.Singleplayer) return;
 
         var pile = CardPile.Get(FgoEnums.NobleDeck, player);
         if (pile == null) return;

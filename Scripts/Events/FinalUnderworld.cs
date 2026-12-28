@@ -83,7 +83,7 @@ public sealed class FinalUnderworld : ModEventTemplate
             var result = await CardPileCmd.Add(crown, noblePile);
 
             if (result is { success: true })
-                FgoNobleDeckSync.NotifyAdd(Owner, crown.Id);
+                FgoNobleDeckSync.NotifyAdd(Owner);
 
             FgoCardActions.PreviewNoblePileAdd(result);
         }

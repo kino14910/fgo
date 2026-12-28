@@ -2,6 +2,7 @@ using Fgo.Scripts.Cards.NoblePhantasm;
 using Fgo.Scripts.Character;
 using Fgo.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
@@ -40,13 +41,13 @@ internal static class FgoQuartzSummon
     {
         var existing = CardPile.Get(FgoEnums.NobleDeck, player)?
             .Cards
-            .Select(c => c.GetType())
+            .Select(c => c.Id)
             .ToHashSet() ?? [];
 
         return ModelDb.CardPool<NobleCardPool>()
             .GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
             .OfType<NobleCardModel>()
-            .Where(card => !existing.Contains(card.GetType()) &&
+            .Where(card => !existing.Contains(card.Id) &&
                            !FgoCardActions.ExcludedFromNobleDrawing.Contains(card.GetType()))
             .Select(card => player.RunState.CreateCard(card, player))
             .ToList();
@@ -86,18 +87,24 @@ internal static class FgoQuartzSummon
             return false;
         }
 
-        var relic = FindQuartzRelic(player);
-        if (relic == null)
+        // 同步动作各端重放，但计数只在拥有者本机校验并扣除：非拥有者计数可能滞后，
+        // 且各端各扣一次再经 sidecar 覆盖会在消息与队列交错时重复扣费。
+        var isLocalOwner = LocalContext.IsMe(player);
+        if (isLocalOwner)
         {
-            Entry.Logger.Warn($"[Fgo] quartz summon rejected: no quartz relic for netId={player.NetId}.");
-            return false;
-        }
+            var relic = FindQuartzRelic(player);
+            if (relic == null)
+            {
+                Entry.Logger.Warn($"[Fgo] quartz summon rejected: no quartz relic for netId={player.NetId}.");
+                return false;
+            }
 
-        if (relic.QuartzCount < SaintQuartz.CostPerChoice)
-        {
-            Entry.Logger.Warn(
-                $"[Fgo] quartz summon rejected: netId={player.NetId} count={relic.QuartzCount} < {SaintQuartz.CostPerChoice}.");
-            return false;
+            if (relic.QuartzCount < SaintQuartz.CostPerChoice)
+            {
+                Entry.Logger.Warn(
+                    $"[Fgo] quartz summon rejected: netId={player.NetId} count={relic.QuartzCount} < {SaintQuartz.CostPerChoice}.");
+                return false;
+            }
         }
 
         var card = player.RunState.CreateCard(canonical, player);
@@ -109,11 +116,14 @@ internal static class FgoQuartzSummon
             return false;
         }
 
-        relic.SpendQuartz(SaintQuartz.CostPerChoice);
+        if (isLocalOwner)
+        {
+            FindQuartzRelic(player)?.SpendQuartz(SaintQuartz.CostPerChoice);
+            FgoQuartzSync.NotifyLocalCount(player);
+        }
 
-        // NobleDeck 是 RunPersistent 牌堆，运行期改动不自动传播。
-        FgoNobleDeckSync.NotifyAdd(player, card.Id);
-        FgoQuartzSync.NotifyLocalCount(player);
+        // NobleDeck 是 RunPersistent 牌堆，运行期改动不自动传播；NotifyAdd 内部只让拥有者广播。
+        FgoNobleDeckSync.NotifyAdd(player);
 
         Entry.Logger.Info($"[Fgo] quartz summon: netId={player.NetId} gained {card.Id.Entry}");
         return true;
