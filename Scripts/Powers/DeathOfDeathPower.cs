@@ -1,5 +1,4 @@
-﻿using Fgo.Scripts.Cards;
-using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,8 +23,7 @@ public class DeathOfDeathPower : FgoPowerModel
     {
         if (!wasRemovalPrevented || creature != Owner) return;
         Flash();
-        await PowerCmd.Apply<ShadowStepPower>(
-            choiceContext, Owner, 1m, Owner, ModelDb.Card<AbyssOfDeath>());
+        await PowerCmd.Apply<ShadowStepPower>(choiceContext, Owner, 1m, Owner, null);
         await PowerCmd.Decrement(this);
     }
 }
